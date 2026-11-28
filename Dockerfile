@@ -1,5 +1,5 @@
 # Deliberately flawed test targets for EDEL.TRAUD.AI. Fake data only, no dependencies.
-FROM node:22-slim
+FROM node:26-slim
 WORKDIR /app
 COPY package.json ./
 COPY src ./src
