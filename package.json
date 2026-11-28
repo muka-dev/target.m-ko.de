@@ -1,0 +1,13 @@
+{
+  "name": "target.m-ko.de",
+  "version": "0.1.0",
+  "description": "Deliberately flawed test targets for EDEL.TRAUD.AI (scan.m-ko.de). Fake data only.",
+  "type": "module",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test \"test/**/*.test.ts\""
+  }
+}
