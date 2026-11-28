@@ -1,0 +1,38 @@
+{
+  "$comment": "Findings EDEL.TRAUD.AI must report per target and plan. vuln/next: at least these. clean: exactly these (both come from the intended noindex). Checked by test/testsite.test.ts in ai-check.",
+  "vuln": {
+    "host": "",
+    "ampel": [
+      "secrets.frontend/openai-key", "secrets.frontend/supabase-service-role", "ai.client-llm-call/direct-call",
+      "sourcemaps.exposed/exposed", "cookies.flags/cookie-flags", "headers.security/hsts-missing",
+      "headers.security/nosniff-missing", "headers.security/version-disclosure"
+    ],
+    "report": [
+      "secrets.frontend/stripe-secret", "headers.csp-quality/unsafe-inline", "headers.csp-quality/unsafe-eval",
+      "headers.csp-quality/wildcard", "supabase.auth-settings/autoconfirm", "a11y.basics/no-lang", "a11y.basics/img-alt",
+      "a11y.basics/input-label", "a11y.basics/control-name", "seo.basics/noindex", "seo.basics/title-missing",
+      "seo.basics/description-missing", "ops.404/soft-404"
+    ],
+    "deep": [
+      "paths.sensitive/env-exposed", "supabase.rls-read/table-readable", "supabase.rpc-exposed/rpc-exposed",
+      "supabase.storage-public/storage-public", "ai.edge-function-open/open", "ratelimit.auth/no-limit",
+      "api.unauth/unauth-data", "cors.policy/reflect-credentials"
+    ]
+  },
+  "next": {
+    "host": "next",
+    "ampel": [
+      "next.data-leak/secret-connection-string", "next.data-leak/pii", "next.data-leak/internal",
+      "deps.server/php-eol", "headers.security/csp-missing", "headers.security/version-disclosure"
+    ],
+    "report": ["deps.vulnerable/lib-nextjs", "deps.vulnerable/lib-jquery", "errors.verbose/stacktrace"],
+    "deep": ["paths.sensitive/git-exposed", "paths.sensitive/admin-open"]
+  },
+  "clean": {
+    "host": "clean",
+    "exact": true,
+    "ampel": [],
+    "report": ["seo.basics/noindex", "wellknown.robots-hints/robots-blocks-all"],
+    "deep": []
+  }
+}

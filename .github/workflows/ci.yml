@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ghcr.io/muka-dev/target.m-ko.de:latest .
+      - name: Smoke test
+        run: |
+          docker run -d --name targets -p 8080:8080 ghcr.io/muka-dev/target.m-ko.de:latest
+          for i in $(seq 1 20); do curl -fsS localhost:8080/healthz && break; sleep 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: target.m-ko.de' localhost:8080/.env)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: clean.target.m-ko.de' localhost:8080/.env)" = 404
+      - name: Push image (main only)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker push ghcr.io/muka-dev/target.m-ko.de:latest
