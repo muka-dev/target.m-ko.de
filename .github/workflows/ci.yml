@@ -23,7 +23,7 @@ jobs:
       - run: docker build -t ghcr.io/muka-dev/target.m-ko.de:latest .
       - name: Smoke test
         run: |
-          docker run -d --name t -p 8080:8080 ghcr.io/muka-dev/target.m-ko.de:latest
+          docker run -d --name targets -p 8080:8080 ghcr.io/muka-dev/target.m-ko.de:latest
           for i in $(seq 1 20); do curl -fsS localhost:8080/healthz && break; sleep 1; done
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: target.m-ko.de' localhost:8080/.env)" = 200
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: clean.target.m-ko.de' localhost:8080/.env)" = 404
